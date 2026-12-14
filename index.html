@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mufeeda & Nabeel Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#3d2025;
+ font-family:'Playfair Display',serif;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow-x:hidden;
+ padding:15px;
+}
+
+.wi{
+ width:100%;
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:25px;
+ position:relative;
+ overflow:hidden;
+}
+
+/* 3D CARD */
+
+.scene{
+ width:min(88vw,370px);
+ height:min(145vw,650px);
+ max-height:78vh;
+ perspective:1500px;
+ animation:float 5s ease-in-out infinite;
+}
+
+.card{
+ width:100%;
+ height:100%;
+ position:relative;
+ transform-style:preserve-3d;
+}
+
+/* INSIDE INVITATION */
+
+.inside{
+ position:absolute;
+ inset:0;
+ overflow-y:auto;
+ background:#f8efe2;
+ border:9px double #8c2639;
+ outline:2px solid #d7b99b;
+ outline-offset:-17px;
+ box-shadow:0 20px 50px #0009;
+ text-align:center;
+ color:#321c1d;
+}
+
+.inner{
+ padding:35px 22px 28px;
+}
+
+.arabic{
+ font-family:'Amiri',serif;
+ color:#7c172e;
+ direction:rtl;
+}
+
+.bismillah{font-size:30px}
+
+.verse{
+ font-size:25px;
+ font-weight:bold;
+ margin-top:15px;
+}
+
+.translation{
+ font-family:Poppins,sans-serif;
+ font-size:10px;
+ letter-spacing:2px;
+ color:#762039;
+}
+
+.quran{
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+.ornament{
+ color:#851b35;
+ font-size:22px;
+ margin:15px;
+}
+
+.small-title{
+ font-family:Poppins,sans-serif;
+ letter-spacing:4px;
+ color:#79182f;
+ margin:15px 0;
+ font-size:15px;
+}
+
+.names{
+ font-family:'Amiri',serif;
+ color:#79182f;
+ font-size:46px;
+ line-height:1.3;
+}
+
+.heart{
+ color:#8c1d37;
+ font-size:27px;
+}
+
+.date{
+ color:#79182f;
+ font-size:24px;
+ letter-spacing:3px;
+ margin:18px 0;
+}
+
+.hosts{
+ font-size:19px;
+ font-weight:bold;
+ line-height:1.5;
+}
+
+.address{
+ font-size:13px;
+ line-height:1.6;
+}
+
+.script{
+ font-family:'Great Vibes',cursive;
+ font-size:24px;
+ line-height:1.4;
+}
+
+.arabic-name{
+ font-family:'Amiri',serif;
+ color:#79182f;
+ font-size:35px;
+ direction:rtl;
+ margin:5px;
+}
+
+.parent{
+ font-size:13px;
+ line-height:1.5;
+}
+
+.event{
+ font-size:14px;
+ line-height:1.7;
+}
+
+.wishes{
+ font-family:'Great Vibes',cursive;
+ font-size:27px;
+}
+
+/* OPENING DOORS */
+
+.door{
+ position:absolute;
+ top:0;
+ width:50%;
+ height:100%;
+ transform-style:preserve-3d;
+ transition:transform 1.8s cubic-bezier(.6,0,.2,1);
+ cursor:pointer;
+}
+
+.left{
+ left:0;
+ transform-origin:left;
+}
+
+.right{
+ right:0;
+ transform-origin:right;
+}
+
+.open .left{
+ transform:rotateY(-155deg);
+}
+
+.open .right{
+ transform:rotateY(155deg);
+}
+
+.face{
+ position:absolute;
+ inset:0;
+ backface-visibility:hidden;
+ -webkit-backface-visibility:hidden;
+ border:3px solid #b88b71;
+}
+
+.front{
+ background:
+ repeating-linear-gradient(
+  45deg,#7e263b12 0 2px,transparent 2px 13px
+ ),
+ #ead6c4;
+}
+
+.back{
+ transform:rotateY(180deg);
+ background:#f5e7d8;
+}
+
+/* LARGE ROUND INITIAL SEAL */
+
+.seal{
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ width:145px;
+ height:145px;
+ border-radius:50%;
+ background:#78172e;
+ color:#f8e9d8;
+ border:4px double #e6c7a7;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-family:'Great Vibes',cursive;
+ font-size:57px;
+ z-index:5;
+ cursor:pointer;
+ box-shadow:
+ 0 0 0 7px #78172e55,
+ 0 8px 25px #0009;
+ transition:opacity .5s,transform .5s;
+}
+
+.seal:hover{
+ transform:translate(-50%,-50%) scale(1.06);
+}
+
+.open .seal{
+ opacity:0;
+ pointer-events:none;
+ transform:translate(-50%,-50%) scale(.3);
+}
+
+/* BUTTON */
+
+.btn{
+ background:#8a2038;
+ color:white;
+ border:1px solid #e8c9aa;
+ border-radius:30px;
+ padding:12px 27px;
+ font-size:14px;
+ cursor:pointer;
+ font-family:'Playfair Display',serif;
+ z-index:5;
+}
+
+/* FALLING LOVE HEARTS */
+
+.petal{
+ position:absolute;
+ top:-35px;
+ color:#a52b49;
+ animation:fall linear infinite;
+ pointer-events:none;
+ text-shadow:0 2px 7px #790d2840;
+}
+
+@keyframes fall{
+ 0%{
+  transform:translateY(-30px) rotate(0deg);
+  opacity:0;
+ }
+ 10%{opacity:.9}
+ 100%{
+  transform:translateY(110vh) rotate(360deg);
+  opacity:0;
+ }
+}
+
+@keyframes float{
+ 50%{transform:translateY(-9px)}
+}
+
+@media(max-width:430px){
+ .scene{
+  width:90vw;
+  height:145vw;
+  max-height:75vh;
+ }
+ .inner{padding:32px 17px}
+ .hosts{font-size:17px}
+ .address{font-size:12px}
+ .script{font-size:22px}
+ .seal{
+  width:130px;
+  height:130px;
+  font-size:52px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ .petal{display:none}
+ .scene{animation:none}
+ .door{transition:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wi" id="main">
+
+ <div class="scene">
+
+  <div class="card" id="card">
+
+   <!-- INVITATION INSIDE -->
+
+   <div class="inside">
+
+    <div class="inner">
+
+     <div class="arabic bismillah">
+      بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+     </div>
+
+     <div class="hosts">
+      Mr. Muhammed Kunhi P.A & Mrs. Fareeda
+     </div>
+
+     <p class="address">
+      Darusafa House, Chembarika,
+      P.O. Chandragiri, Kalanad,<br>
+      Kasaragod. Mob: 9400107730
+     </p>
+
+     <p class="script">
+      Solicit your gracious presence with family and friends
+      on the auspicious occasion of the marriage of our daughter
+     </p>
+
+     <div class="arabic-name">
+      فاطمة مفيدة س. أم
+     </div>
+
+     <p class="parent">
+      (Grand D/o Late Padinhar Abdullah &<br>
+      Late Bavakka Abdul Rahman)
+     </p>
+
+<div class="heart">♥</div>
+     <div class="arabic-name">
+      محمد نبيل بي. أي
+     </div>
+
+     <p class="parent">
+      Mr. Iqbal A.M & Mrs. Maimoona<br>
+      MM House, Pakiyara, Udma
+     </p>
+
+     <div class="arabic" style="font-size:26px">
+      إن شاء الله
+     </div>
+
+     <div class="date">
+      SUNDAY <strong>20</strong> DECEMBER
+     </div>
+
+     <p class="event">
+      Nikah 4:00 PM @ Pakiyara Juma Masjid<br>
+      Reception 7:00 PM to 9:00 PM at our residence
+     </p>
+
+     <div class="wishes">With best wishes</div>
+
+     <p class="event">
+      Muiz, Ali, Aizah<br>
+      & CM Store Cbk
+     </p>
+
+    </div>
+   </div>
+
+   <!-- LEFT DOOR -->
+
+   <div class="door left" onclick="openCard()">
+    <div class="face front"></div>
+    <div class="face back"></div>
+   </div>
+
+   <!-- RIGHT DOOR -->
+
+   <div class="door right" onclick="openCard()">
+    <div class="face front"></div>
+    <div class="face back"></div>
+   </div>
+
+   <!-- INITIALS SEAL -->
+
+   <button class="seal" onclick="openCard()" aria-label="Open invitation">
+    M & N
+   </button>
+
+  </div>
+ </div>
+
+ <button class="btn" onclick="toggleCard()" id="toggle">
+  OPEN INVITATION
+ </button>
+
+</div>
+
+<!-- MUSIC FILE SHOULD BE IN THE SAME FOLDER -->
+
+<audio id="music" src="wedding-song.mp3" loop></audio>
+
+<script>
+let opened=false;
+
+const card=document.getElementById("card");
+const toggle=document.getElementById("toggle");
+const music=document.getElementById("music");
+
+function openCard(){
+ if(opened)return;
+
+ opened=true;
+ card.classList.add("open");
+ toggle.innerText="CLOSE INVITATION";
+
+ music.play().catch(()=>{});
+}
+
+function toggleCard(){
+ if(opened){
+  opened=false;
+  card.classList.remove("open");
+  toggle.innerText="OPEN INVITATION";
+  music.pause();
+ }else{
+  openCard();
+ }
+}
+
+/* FALLING HEARTS ANIMATION */
+
+for(let i=0;i<35;i++){
+
+ const heart=document.createElement("span");
+
+ heart.className="petal";
+ heart.innerHTML="♥";
+
+ heart.style.left=Math.random()*100+"%";
+
+ heart.style.animationDuration=
+ (7+Math.random()*9)+"s";
+
+ heart.style.animationDelay=
+ (-Math.random()*12)+"s";
+
+ heart.style.fontSize=
+ (12+Math.random()*18)+"px";
+
+ document.getElementById("main").appendChild(heart);
+}
+</script>
+
+</body>
+</html>
